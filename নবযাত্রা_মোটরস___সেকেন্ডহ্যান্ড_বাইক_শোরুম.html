@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নবযাত্রা মোটরস | সেকেন্ডহ্যান্ড বাইক শোরুম</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Hind Siliguri & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0f172a',
+              accent: '#ea580c',
+              accentHover: '#c2410c',
+              soft: '#fff7ed',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-orange-600 selection:text-white overflow-x-hidden">
+  <!-- ১. স্টিকি টপ নেভিগেশন বার -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18">
+        <!-- ব্র্যান্ড লোগো ও নাম -->
+        <a href="#home" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-3">
+          <img
+            src="https://placehold.co/96x96/0f172a/f97316?text=NJ"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/0f172a/f97316?text=NJ';"
+            alt="নবযাত্রা মোটরস লোগো"
+            class="brand-logo-img w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-orange-500/70 shadow-sm shrink-0"
+          />
+          <div class="leading-tight">
+            <span class="block text-slate-900">নবযাত্রা মোটরস</span>
+            <span class="block text-[11px] font-medium text-orange-600 tracking-wide">Nobo Jatra Motors</span>
+          </div>
+        </a>
+
+        <!-- ডেস্কটপ নেভিগেশন লিংকসমূহ -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm lg:text-base font-medium text-slate-700">
+          <a href="#home" class="hover:text-orange-600 transition-colors py-2">হোম</a>
+          <a href="#bikes" class="hover:text-orange-600 transition-colors py-2">বাইকসমূহ</a>
+          <a href="#about" class="hover:text-orange-600 transition-colors py-2">আমাদের সম্পর্কে</a>
+          <a href="#contact" class="hover:text-orange-600 transition-colors py-2">যোগাযোগ</a>
+          <a
+            href="#bikes"
+            class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold shadow-sm transition"
+          >
+            স্টক দেখুন
+          </a>
+        </nav>
+
+        <!-- মোবাইল মেনু বাটন -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="মেনু খুলুন বা বন্ধ করুন"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none transition"
+        >
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- মোবাইল ড্রপডাউন মেনু -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition">হোম</a>
+      <a href="#bikes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition">বাইকসমূহ</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition">আমাদের সম্পর্কে</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition">যোগাযোগ</a>
+    </div>
+  </header>
+
+  <!-- ২. হিরো সেকশন -->
+  <section id="home" class="relative bg-slate-900 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-orange-950/80 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22 lg:py-26">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+            <span>ঠকঠকি বাজার, ছাতড়া রোড, নিয়ামতপুর, নওগাঁ</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+            নবযাত্রা মোটরস
+            <span class="block text-xl sm:text-2xl lg:text-3xl font-semibold text-orange-400 mt-2">
+              বিশ্বস্ত সেকেন্ডহ্যান্ড মোটরসাইকেল শোরুম
+            </span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            যাচাইকৃত কাগজপত্র, নির্ভুল ইঞ্জিন কন্ডিশন এবং সাশ্রয়ী দামে নির্ভরযোগ্য সেকেন্ডহ্যান্ড মোটরসাইকেলের বিশ্বস্ত ঠিকানা। আপনার পছন্দের বাইকটি দেখে-বুঝে এবং টেস্ট রাইড দিয়ে নেওয়ার পূর্ণ নিশ্চয়তা দিচ্ছে নবযাত্রা মোটরস।
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#bikes"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-base shadow-lg shadow-orange-600/25 transition-all"
+            >
+              বাইকসমূহ দেখুন
+            </a>
+            <a
+              href="#contact"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition-all"
+            >
+              সরাসরি যোগাযোগ করুন
+            </a>
+          </div>
+        </div>
+
+        <!-- হিরো ভিজ্যুয়াল কার্ড -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden bg-slate-800/90 border border-slate-700/80 shadow-2xl">
+            <div class="relative h-64 sm:h-72 bg-slate-950/70 flex flex-col items-center justify-center overflow-hidden p-6">
+              <img
+                src="https://placehold.co/320x320/0f172a/f97316?text=NOBO+JATRA+MOTORS"
+                onerror="this.onerror=null;this.src='https://placehold.co/320x320/0f172a/f97316?text=NOBO+JATRA+MOTORS';"
+                alt="নবযাত্রা মোটরস সার্কেল লোগো"
+                class="brand-logo-img w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover ring-4 ring-orange-500/50 shadow-2xl transition-transform duration-300 hover:scale-105"
+              />
+              <div class="mt-3 flex items-center gap-2">
+                <label
+                  for="logoUploadInput"
+                  class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-orange-600 text-orange-200 hover:text-white border border-orange-400/30 text-xs font-semibold backdrop-blur-sm transition"
+                >
+                  📷 লোগো বদলান
+                </label>
+                <button
+                  id="resetLogoBtn"
+                  type="button"
+                  class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition"
+                >
+                  রিসেট
+                </button>
+              </div>
+              <input id="logoUploadInput" type="file" accept="image/*" class="hidden" />
+            </div>
+            <div class="p-5 sm:p-6 grid grid-cols-3 gap-3 text-center divide-x divide-slate-700/80 bg-slate-900/60">
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-orange-400">১০০%</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">কাগজপত্র যাচাই</p>
+              </div>
+              <div class="pl-3">
+                <p class="text-xl sm:text-2xl font-bold text-orange-400">৪ জন</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">আস্থাভাজন পার্টনার</p>
+              </div>
+              <div class="pl-3">
+                <p class="text-xl sm:text-2xl font-bold text-orange-400">ন্যায্য দাম</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">স্বচ্ছ লেনদেন</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৩. সেকেন্ডহ্যান্ড বাইক কালেকশন, সার্চ, ফিল্টার ও বাইক ম্যানেজার -->
+  <section id="bikes" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-600">কালেকশন ও স্টক ম্যানেজমেন্ট</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-1">আমাদের সেকেন্ডহ্যান্ড বাইকসমূহ</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">
+          পছন্দের বাইক খুঁজুন, ক্যাটাগরি ফিল্টার করুন অথবা <strong>"বাইক ম্যানেজার"</strong> খুলে সরাসরি নতুন বাইক যোগ, এডিট বা ডিলিট করুন।
+        </p>
+      </div>
+
+      <!-- বাইক ম্যানেজার টগল বাটন -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="bikeCountBadge" class="px-3.5 py-2 rounded-xl bg-orange-50 text-orange-700 border border-orange-200 text-sm font-semibold">
+          মোট বাইক: ৬টি
+        </span>
+        <button
+          id="toggleManagerBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition inline-flex items-center gap-2"
+        >
+          <span>⚙️ বাইক ম্যানেজার</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- সার্চ বার ও ক্যাটাগরি ফিল্টার -->
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <!-- সার্চ ইনপুট -->
+      <div class="relative flex-1 max-w-md">
+        <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </span>
+        <input
+          id="bikeSearchInput"
+          type="text"
+          placeholder="বাইকের নাম, মডেল বা কন্ডিশন লিখে খুঁজুন..."
+          class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="সার্চ মুছুন"
+          class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 text-sm font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- ক্যাটাগরি ফিল্টার বাটনসমূহ -->
+      <div id="filterButtons" class="flex flex-wrap gap-2" role="group" aria-label="বাইক ক্যাটাগরি ফিল্টার">
+        <button
+          type="button"
+          data-category="all"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-orange-600 text-white shadow-sm transition"
+        >
+          সব বাইক
+        </button>
+        <button
+          type="button"
+          data-category="commuter"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:border-orange-300 hover:text-orange-600 transition"
+        >
+          কমিউটার
+        </button>
+        <button
+          type="button"
+          data-category="sports"
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:border-orange-300 hover:text-orange-600 transition"
+        >
+          স্পোর্টস/প্রিমিয়াম
+        </button>
+      </div>
+    </div>
+
+    <!-- ইন্টারেক্টিভ বাইক ম্যানেজার প্যানেল (CRUD + localStorage + JSON + ছবি আপলোড) -->
+    <div id="bikeManagerPanel" class="hidden mb-10 rounded-3xl bg-white border border-slate-200 shadow-lg p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">সরাসরি কন্ট্রোল প্যানেল</span>
+          <h3 id="managerFormTitle" class="text-2xl font-bold text-slate-900 mt-0.5">নতুন বাইক যোগ করুন</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            সব পরিবর্তন আপনার ব্রাউজারে স্বয়ংক্রিয়ভাবে সেভ হয়। চাইলে JSON ব্যাকআপ এক্সপোর্ট বা ইমপোর্ট করতে পারেন।
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+          >
+            ⬇️ JSON এক্সপোর্ট
+          </button>
+          <label
+            for="importJsonInput"
+            class="cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+          >
+            ⬆️ JSON ইমপোর্ট
+          </label>
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          <button
+            id="resetDefaultBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 transition"
+          >
+            🔄 ডিফল্ট রিসেট
+          </button>
+        </div>
+      </div>
+
+      <!-- বাইক অ্যাড / এডিট ফর্ম -->
+      <form id="bikeCrudForm" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <input type="hidden" id="editBikeId" />
+
+        <div>
+          <label for="bikeNameInput" class="block text-sm font-medium text-slate-700 mb-1">বাইকের নাম *</label>
+          <input
+            id="bikeNameInput"
+            type="text"
+            required
+            placeholder="যেমন: Yamaha Fazer FI V2"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="bikeCategoryInput" class="block text-sm font-medium text-slate-700 mb-1">ক্যাটাগরি *</label>
+          <select
+            id="bikeCategoryInput"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm bg-white"
+          >
+            <option value="commuter">কমিউটার</option>
+            <option value="sports">স্পোর্টস/প্রিমিয়াম</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="bikePriceInput" class="block text-sm font-medium text-slate-700 mb-1">দাম *</label>
+          <input
+            id="bikePriceInput"
+            type="text"
+            required
+            placeholder="যেমন: ৳ ১,৪৫,০০০"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="bikeYearInput" class="block text-sm font-medium text-slate-700 mb-1">মডেল ইয়ার *</label>
+          <input
+            id="bikeYearInput"
+            type="text"
+            required
+            placeholder="যেমন: ২০২১ মডেল"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="bikeConditionInput" class="block text-sm font-medium text-slate-700 mb-1">কন্ডিশন *</label>
+          <input
+            id="bikeConditionInput"
+            type="text"
+            required
+            placeholder="যেমন: ফ্রেশ ইঞ্জিন, কাগজ আপডেট"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="bikeImageInput" class="block text-sm font-medium text-slate-700 mb-1">ছবির URL বা ফাইল আপলোড</label>
+          <div class="flex gap-2">
+            <input
+              id="bikeImageInput"
+              type="text"
+              placeholder="https://... বা ফাইল বেছে নিন"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+            />
+            <label
+              for="bikeImageFileInput"
+              title="ডিভাইস থেকে ছবি আপলোড করুন"
+              class="cursor-pointer shrink-0 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 border border-slate-300 text-xs font-semibold flex items-center justify-center transition"
+            >
+              📁 ফাইল
+            </label>
+            <input id="bikeImageFileInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div id="managerFeedback" class="hidden rounded-xl px-4 py-2.5 text-sm font-medium"></div>
+          <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+            <button
+              id="cancelEditBtn"
+              type="button"
+              class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+            >
+              এডিট বাতিল
+            </button>
+            <button
+              id="saveBikeBtn"
+              type="submit"
+              class="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm shadow-sm transition"
+            >
+              + তালিকায় যুক্ত করুন
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- বাইক কার্ড গ্রিড -->
+    <div id="bikeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+  </section>
+
+  <!-- ৪. আমাদের সম্পর্কে (About Us) -->
+  <section id="about" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+        <span class="text-sm font-semibold uppercase tracking-wider text-orange-600">আমাদের সম্পর্কে</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-1">চার বন্ধুর হাতে গড়া বিশ্বস্ত যাত্রা</h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
+          নিয়ামতপুর ও আশেপাশের এলাকার বাইকপ্রেমীদের কাছে মানসম্মত ও নির্ভরযোগ্য সেকেন্ডহ্যান্ড মোটরসাইকেল পৌঁছে দেওয়ার লক্ষ্য নিয়ে <strong>SoNy</strong>, <strong>RayHaN</strong>, <strong>RaSeL</strong> এবং <strong>RoToN</strong>—এই চার ঘনিষ্ঠ বন্ধু মিলে শুরু করেছেন <strong>নবযাত্রা মোটরস</strong>। আমাদের প্রতিটি লেনদেনের ভিত্তি হলো বিশ্বাস, স্বচ্ছতা এবং ন্যায্য মূল্য।
+        </p>
+      </div>
+
+      <!-- মূল মূল্যবোধ -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-orange-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-lg mb-4">
+            ✓
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">পূর্ণ স্বচ্ছতা</h3>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+            বাইকের আসল অবস্থা, মাইলেজ এবং কাগজপত্রের বিস্তারিত তথ্য ক্রেতার সামনে খোলামেলা তুলে ধরা হয়।
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-orange-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-lg mb-4">
+            ৳
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">ন্যায্য ও যুক্তিসঙ্গত দাম</h3>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+            বাজার যাচাই করে ক্রেতা ও বিক্রেতা উভয়ের জন্য সাশ্রয়ী ও ন্যায্য মূল্য নির্ধারণ করা হয়।
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-orange-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-lg mb-4">
+            🤝
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">বন্ধুত্বপূর্ণ সহযোগিতা</h3>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+            বাইক পছন্দ করা থেকে শুরু করে মালিকানা পরিবর্তনের সহায়তা পর্যন্ত আমরা পাশে থাকি আন্তরিকতার সাথে।
+          </p>
+        </div>
+      </div>
+
+      <!-- চার প্রতিষ্ঠাতা বন্ধু কার্ড -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200/70 text-center">
+          <div class="w-12 h-12 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center mx-auto text-base shadow-sm">
+            S
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mt-3">SoNy</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">সহ-প্রতিষ্ঠাতা, নবযাত্রা মোটরস</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200/70 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center mx-auto text-base shadow-sm">
+            R
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mt-3">RayHaN</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">সহ-প্রতিষ্ঠাতা, নবযাত্রা মোটরস</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200/70 text-center">
+          <div class="w-12 h-12 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center mx-auto text-base shadow-sm">
+            R
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mt-3">RaSeL</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">সহ-প্রতিষ্ঠাতা, নবযাত্রা মোটরস</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200/70 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center mx-auto text-base shadow-sm">
+            R
+          </div>
+          <h4 class="text-lg font-bold text-slate-900 mt-3">RoToN</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">সহ-প্রতিষ্ঠাতা, নবযাত্রা মোটরস</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৫. যোগাযোগ ও ঠিকানা (Contact & Address) -->
+  <section id="contact" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <span class="text-sm font-semibold uppercase tracking-wider text-orange-600">যোগাযোগ ও ঠিকানা</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-1">শোরুমে আসুন বা সরাসরি কথা বলুন</h2>
+      <p class="text-slate-600 mt-3 text-base sm:text-lg">
+        বাইকের স্টক, দরদাম কিংবা শোরুমের লোকেশন জানতে নিচের যেকোনো নম্বরে সরাসরি কল অথবা WhatsApp করতে পারেন।
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- শোরুমের ঠিকানা কার্ড -->
+      <div class="lg:col-span-5 rounded-3xl bg-slate-900 text-white p-7 sm:p-8 shadow-xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-semibold mb-4">
+          শোরুমের অবস্থান
+        </span>
+        <h3 class="text-2xl font-bold">নবযাত্রা মোটরস</h3>
+        <p class="text-slate-300 mt-4 text-base leading-relaxed">
+          <strong class="text-white block mb-1">ঠিকানা:</strong>
+          ঠকঠকি বাজার, ছাতড়া রোড, নিয়ামতপুর, নওগাঁ।
+        </p>
+        <div class="mt-6 pt-6 border-t border-slate-800 text-sm text-slate-300 space-y-2.5">
+          <p class="flex items-center gap-2">
+            <span class="text-orange-400">🕒</span>
+            <span>শনি থেকে বৃহস্পতিবার: সকাল ৯:০০ – রাত ৮:৩০</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-orange-400">🏍️</span>
+            <span>সরাসরি বাইক দেখে যাচাই ও টেস্ট রাইডের সুব্যবস্থা রয়েছে।</span>
+          </p>
+        </div>
+        <div class="mt-6">
+          <a
+            href="https://maps.google.com/?q=Niamatpur,Naogaon"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-full py-3 px-4 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm transition"
+          >
+            📍 গুগল ম্যাপে নিয়ামতপুর লোকেশন দেখুন
+          </a>
+        </div>
+      </div>
+
+      <!-- চার পার্টনারের সরাসরি কল ও WhatsApp লিংক -->
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- পার্টনার ১: SoNy -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">পার্টনার</span>
+              <h4 class="text-xl font-bold text-slate-900 mt-0.5">SoNy</h4>
+              <p class="text-base font-semibold text-slate-700 mt-1 tracking-wide" dir="ltr">01757908568</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 font-bold flex items-center justify-center text-sm">
+              S
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+            <a
+              href="tel:01757908568"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-orange-600 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              📞 কল করুন
+            </a>
+            <a
+              href="https://wa.me/8801757908568?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%A8%E0%A6%AC%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A6%B0%E0%A6%B8%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%95%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- পার্টনার ২: RayHaN -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">পার্টনার</span>
+              <h4 class="text-xl font-bold text-slate-900 mt-0.5">RayHaN</h4>
+              <p class="text-base font-semibold text-slate-700 mt-1 tracking-wide" dir="ltr">01711141942</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-sm">
+              R
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+            <a
+              href="tel:01711141942"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-orange-600 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              📞 কল করুন
+            </a>
+            <a
+              href="https://wa.me/8801711141942?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%A8%E0%A6%AC%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A6%B0%E0%A6%B8%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%95%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- পার্টনার ৩: RaSeL -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">পার্টনার</span>
+              <h4 class="text-xl font-bold text-slate-900 mt-0.5">RaSeL</h4>
+              <p class="text-base font-semibold text-slate-700 mt-1 tracking-wide" dir="ltr">01747569048</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 font-bold flex items-center justify-center text-sm">
+              R
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+            <a
+              href="tel:01747569048"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-orange-600 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              📞 কল করুন
+            </a>
+            <a
+              href="https://wa.me/8801747569048?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%A8%E0%A6%AC%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A6%B0%E0%A6%B8%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%95%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- পার্টনার ৪: RoToN -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">পার্টনার</span>
+              <h4 class="text-xl font-bold text-slate-900 mt-0.5">RoToN</h4>
+              <p class="text-base font-semibold text-slate-700 mt-1 tracking-wide" dir="ltr">01743167125</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-sm">
+              R
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+            <a
+              href="tel:01743167125"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-orange-600 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              📞 কল করুন
+            </a>
+            <a
+              href="https://wa.me/8801743167125?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%A8%E0%A6%AC%E0%A6%AF%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BE%20%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A6%B0%E0%A6%B8%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%95%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold text-center transition"
+            >
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ৬. ফুটার -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-3">
+        <img
+          src="https://placehold.co/80x80/0f172a/f97316?text=NJ"
+          onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f172a/f97316?text=NJ';"
+          alt="নবযাত্রা মোটরস লোগো"
+          class="brand-logo-img w-11 h-11 rounded-full object-cover ring-2 ring-orange-500/60 shrink-0"
+        />
+        <div>
+          <p class="text-lg font-bold text-white">নবযাত্রা মোটরস</p>
+          <p class="text-sm text-slate-400 mt-0.5">ঠকঠকি বাজার, ছাতড়া রোড, নিয়ামতপুর, নওগাঁ</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500">
+        © <span id="currentYear">2026</span> নবযাত্রা মোটরস (Nobo Jatra Motors)। সর্বস্বত্ব সংরক্ষিত।
+      </p>
+    </div>
+  </footer>
+
+  <!-- বাইক ইনকোয়ারি মডাল -->
+  <div
+    id="inquiryModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="বন্ধ করুন"
+        class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center absolute top-5 right-5 transition"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">বাইক সম্পর্কে তথ্য</span>
+      <h3 id="modalTitle" class="text-2xl font-bold text-slate-900 mt-1">ইনকোয়ারি পাঠান</h3>
+      <p id="selectedBikeSummary" class="text-sm text-slate-700 font-medium mt-2 bg-orange-50 border border-orange-200 rounded-xl px-3.5 py-2.5"></p>
+
+      <form id="inquiryForm" class="mt-5 space-y-4">
+        <div>
+          <label for="buyerName" class="block text-sm font-medium text-slate-700 mb-1">আপনার নাম *</label>
+          <input
+            id="buyerName"
+            type="text"
+            required
+            placeholder="যেমন: মো. আরিফুল ইসলাম"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+          />
+        </div>
+        <div>
+          <label for="buyerPhone" class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
+          <input
+            id="buyerPhone"
+            type="tel"
+            required
+            placeholder="01XXXXXXXXX"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"
+          />
+        </div>
+        <div>
+          <label for="buyerMessage" class="block text-sm font-medium text-slate-700 mb-1">আপনার প্রশ্ন বা মন্তব্য</label>
+          <textarea
+            id="buyerMessage"
+            rows="3"
+            placeholder="দাম, কাগজপত্র বা বাইক দেখার সময় সম্পর্কে জানতে লিখুন..."
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm resize-none"
+          ></textarea>
+        </div>
+
+        <div id="formFeedback" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+          <button
+            type="submit"
+            class="py-3 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm transition"
+          >
+            জমা দিন
+          </button>
+          <a
+            id="modalWhatsappLink"
+            href="https://wa.me/8801757908568"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm text-center transition"
+          >
+            💬 WhatsApp
+          </a>
+          <a
+            href="tel:01757908568"
+            class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm text-center transition"
+          >
+            📞 কল করুন
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- সম্পূর্ণ জাভাস্ক্রিপ্ট লজিক: বাইক CRUD ম্যানেজার, সার্চ, ফিল্টার, localStorage, JSON এক্সপোর্ট/ইমপোর্ট ও মডাল -->
+  <script>
+    (function () {
+      const DEFAULT_LOGO = 'https://placehold.co/320x320/0f172a/f97316?text=NOBO+JATRA+MOTORS';
+      const LOGO_STORAGE_KEY = 'nobo_jatra_motors_logo_v2';
+      const STORAGE_KEY = 'nobo_jatra_motors_bikes_v2';
+
+      // ডিফল্ট সেকেন্ডহ্যান্ড বাইকের তালিকা
+      const DEFAULT_BIKES = [
+        {
+          id: 1,
+          name: 'Yamaha FZS V2',
+          category: 'sports',
+          year: '২০২১ মডেল',
+          condition: 'অত্যন্ত ফ্রেশ, স্মুথ ইঞ্জিন',
+          price: '৳ ১,৬৮,০০০',
+          image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80',
+        },
+        {
+          id: 2,
+          name: 'Hero Splendor Plus',
+          category: 'commuter',
+          year: '২০২২ মডেল',
+          condition: 'দারুণ মাইলেজ, ওকে কন্ডিশন',
+          price: '৳ ৯২,০০০',
+          image: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80',
+        },
+        {
+          id: 3,
+          name: 'Bajaj Pulsar 150',
+          category: 'sports',
+          year: '২০২০ মডেল',
+          condition: 'ডাবল ডিস্ক, কাগজ আপডেট',
+          price: '৳ ১,২৪,০০০',
+          image: 'https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=800&q=80',
+        },
+        {
+          id: 4,
+          name: 'TVS Apache RTR 160 4V',
+          category: 'sports',
+          year: '২০২২ মডেল',
+          condition: 'সুপার কন্ডিশন, কম চলা',
+          price: '৳ ১,৫৫,০০০',
+          image: 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80',
+        },
+        {
+          id: 5,
+          name: 'Honda Shine SP 125',
+          category: 'commuter',
+          year: '২০২১ মডেল',
+          condition: 'নিঃশব্দ ইঞ্জিন, পারিবারিক ব্যবহারের উপযোগী',
+          price: '৳ ১,০৮,০০০',
+          image: 'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=800&q=80',
+        },
+        {
+          id: 6,
+          name: 'TVS Metro Plus 110',
+          category: 'commuter',
+          year: '২০২৩ মডেল',
+          condition: 'প্রায় নতুনের মতো, সাশ্রয়ী মূল্যে',
+          price: '৳ ৮৬,৫০০',
+          image: 'https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=800&q=80',
+        },
+      ];
+
+      // DOM এলিমেন্ট রেফারেন্সসমূহ
+      const bikeGrid = document.getElementById('bikeGrid');
+      const bikeCountBadge = document.getElementById('bikeCountBadge');
+      const bikeSearchInput = document.getElementById('bikeSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const toggleManagerBtn = document.getElementById('toggleManagerBtn');
+      const bikeManagerPanel = document.getElementById('bikeManagerPanel');
+      const bikeCrudForm = document.getElementById('bikeCrudForm');
+      const managerFormTitle = document.getElementById('managerFormTitle');
+      const editBikeIdInput = document.getElementById('editBikeId');
+      const bikeNameInput = document.getElementById('bikeNameInput');
+      const bikeCategoryInput = document.getElementById('bikeCategoryInput');
+      const bikePriceInput = document.getElementById('bikePriceInput');
+      const bikeYearInput = document.getElementById('bikeYearInput');
+      const bikeConditionInput = document.getElementById('bikeConditionInput');
+      const bikeImageInput = document.getElementById('bikeImageInput');
+      const bikeImageFileInput = document.getElementById('bikeImageFileInput');
+      const saveBikeBtn = document.getElementById('saveBikeBtn');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const managerFeedback = document.getElementById('managerFeedback');
+      const exportJsonBtn = document.getElementById('exportJsonBtn');
+      const importJsonInput = document.getElementById('importJsonInput');
+      const resetDefaultBtn = document.getElementById('resetDefaultBtn');
+
+      const inquiryModal = document.getElementById('inquiryModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const inquiryForm = document.getElementById('inquiryForm');
+      const selectedBikeSummary = document.getElementById('selectedBikeSummary');
+      const modalWhatsappLink = document.getElementById('modalWhatsappLink');
+      const formFeedback = document.getElementById('formFeedback');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+      const logoUploadInput = document.getElementById('logoUploadInput');
+      const resetLogoBtn = document.getElementById('resetLogoBtn');
+
+      let bikes = [];
+      let currentCategory = 'all';
+      let searchQuery = '';
+      let activeBike = null;
+      let pendingDeleteId = null;
+
+      // লোগো ব্যবস্থাপনা
+      function applyLogoSrc(src, isCustom = false) {
+        const finalSrc = src || DEFAULT_LOGO;
+        document.querySelectorAll('.brand-logo-img').forEach((img) => {
+          img.src = finalSrc;
+        });
+        if (resetLogoBtn) {
+          resetLogoBtn.classList.toggle('hidden', !isCustom);
+        }
+      }
+
+      function loadCustomLogo() {
+        try {
+          const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+          if (savedLogo) {
+            applyLogoSrc(savedLogo, true);
+          } else {
+            applyLogoSrc(DEFAULT_LOGO, false);
+          }
+        } catch (err) {
+          applyLogoSrc(DEFAULT_LOGO, false);
+        }
+      }
+
+      if (logoUploadInput) {
+        logoUploadInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const uploadedSrc = String(event.target.result || '');
+            if (uploadedSrc) {
+              applyLogoSrc(uploadedSrc, true);
+              try {
+                localStorage.setItem(LOGO_STORAGE_KEY, uploadedSrc);
+              } catch (err) {
+                // স্টোরেজ সীমা অতিক্রম করলে সাময়িক প্রিভিউ বজায় থাকবে
+              }
+            }
+          };
+          reader.readAsDataURL(file);
+          logoUploadInput.value = '';
+        });
+      }
+
+      if (resetLogoBtn) {
+        resetLogoBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(LOGO_STORAGE_KEY);
+          } catch (err) {
+            // ইগনোর
+          }
+          applyLogoSrc(DEFAULT_LOGO, false);
+        });
+      }
+
+      // বাইক ফর্মের জন্য ডিভাইস থেকে ছবি আপলোড
+      if (bikeImageFileInput) {
+        bikeImageFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const dataUrl = String(event.target.result || '');
+            if (dataUrl) {
+              bikeImageInput.value = dataUrl;
+              showManagerFeedback('ছবি সফলভাবে যুক্ত হয়েছে। এখন সেভ বাটনে ক্লিক করুন।');
+            }
+          };
+          reader.readAsDataURL(file);
+          bikeImageFileInput.value = '';
+        });
+      }
+
+      // localStorage থেকে বাইকের তালিকা লোড
+      function loadBikes() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+              bikes = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          // স্টোরেজ ত্রুটি হলে ডিফল্ট ডেটা ব্যবহার করা হবে
+        }
+        bikes = DEFAULT_BIKES.map((item) => ({ ...item }));
+        saveBikes();
+      }
+
+      // localStorage-এ বাইকের তালিকা সংরক্ষণ
+      function saveBikes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(bikes));
+        } catch (err) {
+          showManagerFeedback('ব্রাউজার স্টোরেজে সেভ করতে সমস্যা হয়েছে (ছবির সাইজ বড় হতে পারে)।', 'error');
+        }
+      }
+
+      function showManagerFeedback(message, type = 'success') {
+        managerFeedback.className =
+          type === 'error'
+            ? 'rounded-xl px-4 py-2.5 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+            : 'rounded-xl px-4 py-2.5 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        managerFeedback.textContent = message;
+        managerFeedback.classList.remove('hidden');
+      }
+
+      function getCategoryLabel(category) {
+        return category === 'sports' ? 'স্পোর্টস/প্রিমিয়াম' : 'কমিউটার';
+      }
+
+      function getFallbackUrl(name) {
+        const encoded = encodeURIComponent(name || 'Nobo Jatra Bike');
+        return `https://placehold.co/600x400/e2e8f0/0f172a?text=${encoded}`;
+      }
+
+      function toBanglaDigits(num) {
+        const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(num).replace(/\d/g, (d) => banglaDigits[Number(d)]);
+      }
+
+      // বাইক কার্ড রেন্ডার করা
+      function renderBikes() {
+        try {
+          const normalizedQuery = searchQuery.trim().toLowerCase();
+
+          const filtered = bikes.filter((bike) => {
+            const matchesCategory = currentCategory === 'all' || bike.category === currentCategory;
+            const matchesSearch =
+              !normalizedQuery ||
+              bike.name.toLowerCase().includes(normalizedQuery) ||
+              bike.year.toLowerCase().includes(normalizedQuery) ||
+              bike.condition.toLowerCase().includes(normalizedQuery) ||
+              bike.price.toLowerCase().includes(normalizedQuery);
+            return matchesCategory && matchesSearch;
+          });
+
+          if (bikeCountBadge) {
+            bikeCountBadge.textContent = `প্রদর্শিত বাইক: ${toBanglaDigits(filtered.length)}টি (মোট ${toBanglaDigits(bikes.length)}টি)`;
+          }
+
+          if (!filtered.length) {
+            bikeGrid.innerHTML = `
+              <div class="col-span-full bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center">
+                <p class="text-slate-600 font-medium text-base">আপনার খোঁজা তথ্য অনুযায়ী কোনো বাইক পাওয়া যায়নি।</p>
+                <div class="mt-4 flex flex-wrap justify-center gap-3">
+                  <button
+                    type="button"
+                    id="resetFiltersEmptyBtn"
+                    class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition"
+                  >
+                    সব বাইক দেখুন
+                  </button>
+                  <button
+                    type="button"
+                    id="openManagerFromEmptyBtn"
+                    class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition"
+                  >
+                    + নতুন বাইক যোগ করুন
+                  </button>
+                </div>
+              </div>
+            `;
+
+            const resetFiltersBtn = document.getElementById('resetFiltersEmptyBtn');
+            if (resetFiltersBtn) {
+              resetFiltersBtn.addEventListener('click', () => {
+                searchQuery = '';
+                bikeSearchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                currentCategory = 'all';
+                updateFilterButtonStyles('all');
+                renderBikes();
+              });
+            }
+
+            const emptyBtn = document.getElementById('openManagerFromEmptyBtn');
+            if (emptyBtn) {
+              emptyBtn.addEventListener('click', () => {
+                bikeManagerPanel.classList.remove('hidden');
+                bikeNameInput.focus();
+              });
+            }
+            return;
+          }
+
+          bikeGrid.innerHTML = filtered
+            .map((bike) => {
+              const isConfirmingDelete = pendingDeleteId === bike.id;
+              const imgSrc = bike.image && bike.image.trim() ? bike.image.trim() : getFallbackUrl(bike.name);
+
+              return `
+                <article class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+                  <div>
+                    <div class="relative h-52 sm:h-56 bg-slate-100 overflow-hidden">
+                      <img
+                        src="${imgSrc}"
+                        onerror="this.onerror=null;this.src='${getFallbackUrl(bike.name)}';"
+                        alt="${bike.name}"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-900/85 text-white text-xs font-medium backdrop-blur-sm">
+                        ${getCategoryLabel(bike.category)}
+                      </span>
+                    </div>
+
+                    <div class="p-5 sm:p-6">
+                      <h3 class="text-xl font-bold text-slate-900">${bike.name}</h3>
+                      <p class="text-2xl font-bold text-orange-600 mt-2">${bike.price}</p>
+
+                      <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-sm text-slate-600">
+                        <div class="flex items-center justify-between">
+                          <span class="text-slate-400">মডেল ইয়ার:</span>
+                          <span class="font-semibold text-slate-800">${bike.year}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-slate-400 shrink-0">কন্ডিশন:</span>
+                          <span class="font-medium text-slate-700 text-right">${bike.condition}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="px-5 sm:px-6 pb-5 sm:pb-6 space-y-2.5">
+                    <button
+                      type="button"
+                      data-bike-id="${bike.id}"
+                      class="inquiry-btn w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-orange-600 text-white font-semibold text-sm transition-colors"
+                    >
+                      বাইকটি সম্পর্কে জানতে চান
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      <button
+                        type="button"
+                        data-edit-id="${bike.id}"
+                        class="edit-bike-btn py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition"
+                      >
+                        ✏️ এডিট
+                      </button>
+
+                      ${
+                        isConfirmingDelete
+                          ? `<button
+                              type="button"
+                              data-confirm-delete-id="${bike.id}"
+                              class="confirm-delete-btn py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition"
+                            >
+                              নিশ্চিত ডিলিট?
+                            </button>`
+                          : `<button
+                              type="button"
+                              data-delete-id="${bike.id}"
+                              class="delete-bike-btn py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs transition"
+                            >
+                              🗑️ ডিলিট
+                            </button>`
+                      }
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          // ইনকোয়ারি বাটন ইভেন্ট
+          document.querySelectorAll('.inquiry-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = Number(btn.getAttribute('data-bike-id'));
+              const chosen = bikes.find((b) => b.id === id);
+              if (chosen) openInquiryModal(chosen);
+            });
+          });
+
+          // এডিট বাটন ইভেন্ট
+          document.querySelectorAll('.edit-bike-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = Number(btn.getAttribute('data-edit-id'));
+              const target = bikes.find((b) => b.id === id);
+              if (target) startEditBike(target);
+            });
+          });
+
+          // ডিলিট কনফার্মেশন
+          document.querySelectorAll('.delete-bike-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              pendingDeleteId = Number(btn.getAttribute('data-delete-id'));
+              renderBikes();
+            });
+          });
+
+          document.querySelectorAll('.confirm-delete-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = Number(btn.getAttribute('data-confirm-delete-id'));
+              const removed = bikes.find((b) => b.id === id);
+              bikes = bikes.filter((b) => b.id !== id);
+              pendingDeleteId = null;
+              saveBikes();
+              renderBikes();
+              if (removed) {
+                bikeManagerPanel.classList.remove('hidden');
+                showManagerFeedback(`"${removed.name}" তালিকা থেকে ডিলিট করা হয়েছে।`);
+              }
+            });
+          });
+        } catch (err) {
+          bikeGrid.innerHTML =
+            '<div class="col-span-full text-center py-10 text-red-600">বাইকের তালিকা দেখাতে সমস্যা হয়েছে।</div>';
+        }
+      }
+
+      // সার্চ ইনপুট ইভেন্ট
+      bikeSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+        pendingDeleteId = null;
+        renderBikes();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        bikeSearchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderBikes();
+      });
+
+      // ক্যাটাগরি ফিল্টার
+      function updateFilterButtonStyles(selectedCat) {
+        filterButtons.forEach((b) => {
+          const isSelected = b.getAttribute('data-category') === selectedCat;
+          if (isSelected) {
+            b.classList.remove('bg-slate-50', 'text-slate-700', 'border', 'border-slate-200');
+            b.classList.add('bg-orange-600', 'text-white', 'shadow-sm');
+          } else {
+            b.classList.remove('bg-orange-600', 'text-white', 'shadow-sm');
+            b.classList.add('bg-slate-50', 'text-slate-700', 'border', 'border-slate-200');
+          }
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.getAttribute('data-category');
+          pendingDeleteId = null;
+          updateFilterButtonStyles(currentCategory);
+          renderBikes();
+        });
+      });
+
+      // বাইক ম্যানেজার টগল
+      toggleManagerBtn.addEventListener('click', () => {
+        bikeManagerPanel.classList.toggle('hidden');
+      });
+
+      // এডিট মোড
+      function startEditBike(bike) {
+        bikeManagerPanel.classList.remove('hidden');
+        managerFormTitle.textContent = 'বাইকের তথ্য এডিট করুন';
+        editBikeIdInput.value = String(bike.id);
+        bikeNameInput.value = bike.name;
+        bikeCategoryInput.value = bike.category;
+        bikePriceInput.value = bike.price;
+        bikeYearInput.value = bike.year;
+        bikeConditionInput.value = bike.condition;
+        bikeImageInput.value = bike.image || '';
+        saveBikeBtn.textContent = 'পরিবর্তন সেভ করুন';
+        cancelEditBtn.classList.remove('hidden');
+        bikeManagerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function resetCrudForm() {
+        editBikeIdInput.value = '';
+        bikeCrudForm.reset();
+        managerFormTitle.textContent = 'নতুন বাইক যোগ করুন';
+        saveBikeBtn.textContent = '+ তালিকায় যুক্ত করুন';
+        cancelEditBtn.classList.add('hidden');
+      }
+
+      cancelEditBtn.addEventListener('click', () => {
+        resetCrudForm();
+        managerFeedback.classList.add('hidden');
+      });
+
+      // নতুন বাইক যোগ বা আপডেট
+      bikeCrudForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const name = bikeNameInput.value.trim();
+          const category = bikeCategoryInput.value;
+          const price = bikePriceInput.value.trim();
+          const year = bikeYearInput.value.trim();
+          const condition = bikeConditionInput.value.trim();
+          const image = bikeImageInput.value.trim();
+
+          if (!name || !price || !year || !condition) {
+            showManagerFeedback('অনুগ্রহ করে প্রয়োজনীয় সব ঘর পূরণ করুন।', 'error');
+            return;
+          }
+
+          const editingId = editBikeIdInput.value ? Number(editBikeIdInput.value) : null;
+
+          if (editingId) {
+            bikes = bikes.map((item) =>
+              item.id === editingId
+                ? { ...item, name, category, price, year, condition, image }
+                : item
+            );
+            saveBikes();
+            renderBikes();
+            resetCrudForm();
+            showManagerFeedback(`"${name}" এর তথ্য সফলভাবে আপডেট করা হয়েছে।`);
+          } else {
+            const nextId = bikes.length ? Math.max(...bikes.map((b) => Number(b.id) || 0)) + 1 : 1;
+            bikes.unshift({
+              id: nextId,
+              name,
+              category,
+              price,
+              year,
+              condition,
+              image,
+            });
+            saveBikes();
+            renderBikes();
+            resetCrudForm();
+            showManagerFeedback(`নতুন বাইক "${name}" তালিকায় যুক্ত করা হয়েছে।`);
+          }
+        } catch (err) {
+          showManagerFeedback('বাইক সেভ করতে সমস্যা হয়েছে।', 'error');
+        }
+      });
+
+      // JSON এক্সপোর্ট
+      exportJsonBtn.addEventListener('click', () => {
+        try {
+          const dataStr = JSON.stringify(bikes, null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'nobo-jatra-motors-bikes.json';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showManagerFeedback('বাইকের তালিকা JSON ফাইল হিসেবে ডাউনলোড করা হয়েছে।');
+        } catch (err) {
+          showManagerFeedback('JSON এক্সপোর্ট করতে সমস্যা হয়েছে।', 'error');
+        }
+      });
+
+      // JSON ইমপোর্ট
+      importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const imported = JSON.parse(String(event.target.result || ''));
+            if (!Array.isArray(imported)) {
+              showManagerFeedback('সঠিক JSON অ্যারে ফাইল নির্বাচন করুন।', 'error');
+              return;
+            }
+            bikes = imported.map((item, idx) => ({
+              id: Number(item.id) || idx + 1,
+              name: String(item.name || 'নামবিহীন বাইক'),
+              category: item.category === 'sports' ? 'sports' : 'commuter',
+              price: String(item.price || 'আলোচনা সাপেক্ষে'),
+              year: String(item.year || 'উল্লেখ নেই'),
+              condition: String(item.condition || 'যাচাইকৃত'),
+              image: String(item.image || ''),
+            }));
+            pendingDeleteId = null;
+            saveBikes();
+            renderBikes();
+            showManagerFeedback(`${toBanglaDigits(bikes.length)}টি বাইকের ডেটা সফলভাবে ইমপোর্ট করা হয়েছে।`);
+          } catch (err) {
+            showManagerFeedback('JSON ফাইলটি পড়া যায়নি। ফাইলটি সঠিক কি না যাচাই করুন।', 'error');
+          } finally {
+            importJsonInput.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // ডিফল্ট তালিকায় রিসেট
+      resetDefaultBtn.addEventListener('click', () => {
+        bikes = DEFAULT_BIKES.map((item) => ({ ...item }));
+        pendingDeleteId = null;
+        resetCrudForm();
+        saveBikes();
+        renderBikes();
+        showManagerFeedback('বাইকের তালিকা ডিফল্ট অবস্থায় রিসেট করা হয়েছে।');
+      });
+
+      // ইনকোয়ারি মডাল খোলা ও বন্ধ করা
+      function openInquiryModal(bike) {
+        activeBike = bike;
+        selectedBikeSummary.textContent = `নির্বাচিত বাইক: ${bike.name} (${bike.year}) — মূল্য: ${bike.price}`;
+        const waText = encodeURIComponent(
+          `আসসালামু আলাইকুম, নবযাত্রা মোটরস থেকে "${bike.name}" (${bike.year}, মূল্য: ${bike.price}) বাইকটি সম্পর্কে জানতে চাই।`
+        );
+        modalWhatsappLink.href = `https://wa.me/8801757908568?text=${waText}`;
+        formFeedback.classList.add('hidden');
+        formFeedback.textContent = '';
+        inquiryForm.reset();
+        inquiryModal.classList.remove('hidden');
+        inquiryModal.classList.add('flex');
+      }
+
+      function closeInquiryModal() {
+        inquiryModal.classList.add('hidden');
+        inquiryModal.classList.remove('flex');
+        activeBike = null;
+      }
+
+      closeModalBtn.addEventListener('click', closeInquiryModal);
+
+      inquiryModal.addEventListener('click', (e) => {
+        if (e.target === inquiryModal) closeInquiryModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !inquiryModal.classList.contains('hidden')) {
+          closeInquiryModal();
+        }
+      });
+
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const name = document.getElementById('buyerName').value.trim();
+          const phone = document.getElementById('buyerPhone').value.trim();
+          if (!name || !phone) {
+            formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+            formFeedback.textContent = 'অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর লিখুন।';
+            formFeedback.classList.remove('hidden');
+            return;
+          }
+
+          const bikeTitle = activeBike ? activeBike.name : 'বাইক';
+          formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+          formFeedback.textContent = `ধন্যবাদ ${name}! "${bikeTitle}" সম্পর্কে আপনার তথ্য গ্রহণ করা হয়েছে। দ্রুত যোগাযোগের জন্য ০১৭৫৭৯০৮৫৬৮ নম্বরে কল বা WhatsApp করতে পারেন।`;
+          formFeedback.classList.remove('hidden');
+          inquiryForm.reset();
+        } catch (err) {
+          formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+          formFeedback.textContent = 'তথ্য জমা দিতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
+          formFeedback.classList.remove('hidden');
+        }
+      });
+
+      // মোবাইল মেনু টগল
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        menuIconOpen.classList.toggle('hidden', isHidden);
+        menuIconClose.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+
+      // ফুটার ইয়ার আপডেট ও ইনিশিয়ালাইজেশন
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = toBanglaDigits(new Date().getFullYear());
+      }
+
+      loadCustomLogo();
+      loadBikes();
+      renderBikes();
+    })();
+  </script>
+</body>
+</html>
